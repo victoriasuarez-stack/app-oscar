@@ -1,59 +1,36 @@
-# 💪 Mi Entrenamiento
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-PWA del plan de fuerza y cardio de 6 meses (papá, 70 años). Funciona **offline** en
-el gimnasio y **sincroniza en la nube** para ver el progreso a distancia.
+## Getting Started
 
-Stack: Vite + React + TypeScript · vite-plugin-pwa · Supabase (Auth + Postgres) · Zustand.
-
-## Correr en local
+First, run the development server:
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Sin variables de entorno, la app corre en **modo offline-only** (sin login ni sync),
-guardando todo en el dispositivo (localStorage). Igual es 100% usable.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Activar sync en la nube (Supabase)
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-1. Crear un proyecto gratis en [supabase.com](https://supabase.com).
-2. En **SQL Editor**, pegar y correr [`supabase/schema.sql`](supabase/schema.sql).
-3. En **Project Settings → API**, copiar la *Project URL* y la *anon public key*.
-4. Crear un archivo `.env` (copiá `.env.example`) con:
-   ```
-   VITE_SUPABASE_URL=https://xxxx.supabase.co
-   VITE_SUPABASE_ANON_KEY=eyJ...
-   ```
-5. Reiniciar `npm run dev`. Ahora pide login por **enlace mágico** (magic link) al email.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Para v1 se usa una **cuenta compartida**: papá y quien lo acompaña entran con el mismo
-email y ven el mismo progreso. Los datos viven local y se espejan en la nube
-(last-write-wins por `updatedAt`).
+## Learn More
 
-## Build y deploy
+To learn more about Next.js, take a look at the following resources:
 
-```bash
-npm run build    # genera dist/ con service worker + manifest
-npm run preview  # prueba la build local
-```
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-**Deploy a Vercel:** conectar el repo en [vercel.com](https://vercel.com), framework
-*Vite*. Cargar las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en
-*Environment Variables*. En Supabase → Auth → URL Configuration, agregar la URL de
-Vercel como *Site URL* y *Redirect URL*.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-Luego: abrir la URL en el celular → Safari/Chrome → **"Agregar a inicio"**.
+## Deploy on Vercel
 
-## Estructura
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-```
-src/
-  data/      plan.ts (rutinas), figs.ts (SVG), cues.ts (técnica)
-  lib/       program.ts (semanas/progresión), supabase.ts, toast.ts
-  state/     store.ts (estado offline-first), sync.ts (espejo nube)
-  components/ TrainView, ExerciseCard, CardioTimer, ProgressView, InfoView, SettingsView, Login, Charts
-supabase/schema.sql
-```
-
-> No reemplaza el consejo médico. Ante dolor de pecho, mareo o falta de aire, frená y consultá.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
