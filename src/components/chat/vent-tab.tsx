@@ -5,14 +5,12 @@ import { motion } from "framer-motion";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ArrowUp, Plus } from "lucide-react";
 import {
-  getConversations,
   getActiveConversationId,
   createConversation,
   getConversation,
   addChatMessage,
   getMessagesForAPI,
   type ChatMessage,
-  type Conversation,
 } from "@/lib/storage";
 
 const fallbackResponses: Record<string, string[]> = {
